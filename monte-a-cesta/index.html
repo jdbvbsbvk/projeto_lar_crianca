@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8c6">
+  <meta name="description" content="Monte quatro cestas com Nina, Theo e Tia Sol neste jogo educativo sobre solidariedade.">
+  <title>Monte a Cesta da Solidariedade</title>
+  <link rel="icon" href="assets/interface/logo-lar.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2M12 16h.01"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.5 5.8 21l1.4-6.9L2 9.3l7-.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM7 10l5-7 5 7M9 13v4m6-4v4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v4-1a2 2 0 0 1 4 0v6c0 4-3 5-6 5h-2c-3 0-4-2-6-5l-3-4a2 2 0 0 1 3-2l2 2"/></symbol>
+  </defs></svg>
+
+  <header class="toolbar">
+    <a class="brand" href="#inicio" id="brand-home" aria-label="Voltar ao início"><img src="assets/interface/logo-lar.png" alt="Emblema do Lar da Criança Fermino Magnani" width="42" height="42"><span>Lar da Criança<br><strong>Fermino Magnani</strong></span></a>
+    <nav class="tools" aria-label="Controles do jogo">
+      <button class="icon-button" id="home-button" aria-label="Voltar ao início" title="Início" hidden><svg><use href="#i-home"/></svg></button>
+      <button class="icon-button" id="sound-button" aria-label="Ativar sons" aria-pressed="false" title="Ativar sons"><svg><use href="#i-muted"/></svg></button>
+      <button class="icon-button" id="help-button" aria-label="Como jogar" title="Como jogar"><svg><use href="#i-help"/></svg></button>
+      <button class="icon-button" id="fullscreen-button" aria-label="Tela cheia" title="Tela cheia"><svg><use href="#i-expand"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section id="screen-home" class="screen cover-screen" aria-labelledby="home-title">
+      <img class="cover-plate" src="assets/cenarios/abertura.png" alt="Nina, Tia Sol e Theo esperam você em um jardim com flores." fetchpriority="high">
+      <div class="cover-title"><h1 id="home-title"><span>Monte a Cesta da</span><strong>Solidariedade</strong></h1></div>
+      <div class="cover-actions"><button class="button primary" id="play-button">Jogar</button></div>
+    </section>
+
+    <section id="screen-instructions" class="screen meadow-screen" aria-labelledby="instructions-title" hidden>
+      <div class="instructions-content"><h1 id="instructions-title" tabindex="-1">Como jogar</h1><p class="lead">Monte as quatro cestas com Nina, Theo e Tia Sol.</p>
+        <ol class="how-list"><li><svg><use href="#i-hand"/></svg><div><strong>Escolha e arraste</strong><p>Leve o objeto até a cesta. Ou toque nele e depois na cesta.</p></div></li><li><svg><use href="#i-basket"/></svg><div><strong>Encontre os 5 itens certos</strong><p>São 10 opções por fase. Cada acerto vale 10 pontos.</p></div></li><li><svg class="heart-icon"><use href="#i-heart"/></svg><div><strong>Você tem 3 vidas</strong><p>Um objeto de outra categoria custa uma vida. Se precisar, tente de novo.</p></div></li></ol>
+        <p class="touch-tip"><span class="touch-instruction">No celular, deslize para ver os itens. Use a mão para arrastar.<br></span>Com teclado, use Tab e Enter.</p><button class="button primary" id="begin-button">Começar</button>
+      </div><div class="instructions-characters" aria-hidden="true"><img src="assets/personagens/nina.png" alt=""><img src="assets/personagens/sol.png" alt=""><img src="assets/personagens/theo.png" alt=""></div>
+    </section>
+
+    <section id="screen-game" class="screen meadow-screen game-screen" aria-labelledby="phase-title" hidden>
+      <div class="game-content">
+        <ol class="phase-path" id="phase-path" aria-label="Progresso das quatro fases"></ol>
+        <div class="game-heading"><div><p class="phase-position sr-only" id="phase-position"></p><h1 id="phase-title" tabindex="-1"></h1></div><div class="game-stats"><div id="lives" class="lives" role="img" aria-label="3 vidas"></div><div class="score"><svg><use href="#i-star"/></svg><span><strong id="score-value">0</strong><span>pontos</span></span></div></div></div>
+        <p class="game-instruction">Coloque os 5 itens certos na cesta.</p>
+        <div class="arena">
+          <aside class="basket-side">
+            <div class="guide"><img id="guide-image" src="assets/personagens/nina.png" alt="Nina"><div class="guide-message"><strong id="guide-name">Nina</strong><p id="guide-message">Vamos começar?</p></div></div>
+            <button class="basket-target" id="basket-target" aria-label="Cesta: selecione um objeto e toque aqui para colocá-lo" aria-disabled="false"><span class="basket-prompt" id="basket-prompt">Solte os itens aqui</span><span class="basket-art"><img src="assets/interface/cesta.png" alt="" class="basket-image basket-back"><span class="basket-items" id="basket-items"></span><img src="assets/interface/cesta.png" alt="" class="basket-image basket-front"></span><span class="basket-label" id="basket-label"></span></button>
+            <div class="collection-progress"><span><strong id="found-value">0</strong> de 5 itens</span><div class="progress-track" role="progressbar" id="progress-bar" aria-label="Itens encontrados" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="progress-fill"></span></div></div>
+          </aside>
+          <div class="object-grid" id="object-grid" role="group" aria-label="Dez objetos para escolher"></div>
+        </div>
+        <p id="selection-status" class="selection-status" aria-live="polite">Escolha um objeto para começar.</p>
+      </div>
+    </section>
+
+    <section id="screen-ending" class="screen cover-screen ending-screen" aria-labelledby="ending-title" hidden>
+      <img class="cover-plate" src="assets/cenarios/encerramento.png" alt="Nina, Tia Sol e Theo comemoram com os braços levantados.">
+      <div class="ending-copy"><h1 id="ending-title" tabindex="-1">Você completou<br>as quatro cestas!</h1><div class="final-score"><svg><use href="#i-star"/></svg><strong id="final-score-value">200</strong><span>pontos</span></div></div>
+      <div class="ending-actions"><button class="button pink" id="donate-button">Quero ajudar!</button><button class="text-button" id="again-button">Jogar novamente</button></div>
+    </section>
+  </main>
+
+  <dialog id="game-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <noscript>Ative o JavaScript do seu navegador para jogar Monte a Cesta da Solidariedade.</noscript>
+  <script src="config.js"></script><script src="data.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body>
+</html>
