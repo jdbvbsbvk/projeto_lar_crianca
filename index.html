@@ -63,7 +63,7 @@
 
             --azul: #312783;
 
-            --azul-escuro: #21195f;
+            --azul-escuro: #312783;
 
             --amarelo: #ffaf1a;
 
@@ -170,22 +170,41 @@
 
         ::-webkit-scrollbar {
 
-            width: 9px;
+            width: 0;
 
         }
 
         ::-webkit-scrollbar-track {
 
-            background: #f2f2f2;
+            background: transparent;
 
         }
 
         ::-webkit-scrollbar-thumb {
 
-            background: var(--azul);
+            background: transparent;
 
             border-radius: 20px;
 
+        }
+
+        /* Barra de progresso da rolagem */
+        html {
+            scrollbar-color: transparent transparent;
+            scrollbar-width: none;
+        }
+
+        #scrollProgressBar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 9px;
+            height: 0;
+            background: var(--amarelo);
+            border-radius: 0 0 20px 20px;
+            z-index: 99999;
+            pointer-events: none;
+            transition: height .08s linear;
         }
 
 
@@ -695,7 +714,7 @@
 
         .hero h1 span {
 
-            color: var(--azul);
+            color: var(--amarelo);
 
         }
 
@@ -1643,18 +1662,18 @@
 
         .banner-carousel-section {
             padding: 0;
-            background: var(--azul);
+            background: var(--branco);
             overflow: hidden;
         }
 
         .banner-carousel {
             position: relative;
-            width: 100%;
+            width: min(1000px, 90%);
             margin: auto;
-            border-radius: 0;
+            border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 25px 65px rgba(0,0,0,.22);
-            background: var(--azul-escuro);
+            background: var(--branco);
         }
 
         .banner-carousel-track {
@@ -1676,6 +1695,14 @@
             object-fit: contain;
         }
 
+        .banner-carousel-slide video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
         .banner-carousel-arrow {
             position: absolute;
             z-index: 3;
@@ -1687,7 +1714,7 @@
             place-items: center;
             border: 1px solid rgba(255,255,255,.55);
             border-radius: 50%;
-            background: rgba(33,25,95,.72);
+            background: rgba(49,39,131,.72);
             color: white;
             font-size: 18px;
             cursor: pointer;
@@ -1715,7 +1742,7 @@
             gap: 10px;
             padding: 9px 14px;
             border-radius: 30px;
-            background: rgba(33,25,95,.62);
+            background: rgba(49,39,131,.62);
             backdrop-filter: blur(8px);
         }
 
@@ -1742,8 +1769,8 @@
             }
 
             .banner-carousel {
-                width: 100%;
-                border-radius: 0;
+                width: 92%;
+                border-radius: 12px;
             }
 
             .banner-carousel-arrow {
@@ -1778,7 +1805,7 @@
         .advertising-spot {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, var(--creme), #fff 58%, #f3f0ff);
+            background: linear-gradient(135deg, var(--creme), #fff 58%, #f3f2fa);
         }
 
         .advertising-spot .section-title {
@@ -1868,7 +1895,7 @@
             border-radius: 20px;
             appearance: none;
             -webkit-appearance: none;
-            background: #e9e7f3;
+            background: #e9e8f2;
             cursor: pointer;
             accent-color: var(--amarelo);
         }
@@ -2018,7 +2045,7 @@
         }
 
         .event-image-upcoming.artes::before {
-            background: linear-gradient(135deg, #e49a48, #9b4f82 55%, #43327f);
+            background: linear-gradient(135deg, #e49a48, #9b4f82 55%, #312783);
         }
 
         .event-image-upcoming.feijoada::before {
@@ -2211,7 +2238,7 @@
             color: var(--azul-escuro);
             border: 4px solid var(--azul-escuro);
             border-radius: 8px;
-            box-shadow: 0 12px 25px rgba(0,0,0,.25), inset 0 -3px 0 rgba(33,25,95,.12);
+            box-shadow: 0 12px 25px rgba(0,0,0,.25), inset 0 -3px 0 rgba(49,39,131,.12);
             font-family: "Poppins", sans-serif;
             font-size: 18px;
             font-weight: 900;
@@ -2309,7 +2336,7 @@
             padding: 25px;
 
             background:
-                rgba(25,19,71,.82);
+                rgba(49,39,131,.82);
 
             backdrop-filter:
                 blur(10px);
@@ -2454,7 +2481,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(145deg, var(--azul), #5d4ab0);
+            background: linear-gradient(145deg, var(--azul), #312783);
         }
 
         .upcoming-modal-photo {
@@ -3610,7 +3637,7 @@
         footer {
 
             background:
-                #191347;
+                linear-gradient(180deg, #312783 0%, #211956 100%);
 
             color: white;
 
@@ -3764,7 +3791,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: rgba(25,19,71,.82);
+            background: rgba(49,39,131,.82);
             backdrop-filter: blur(10px);
             opacity: 0;
             visibility: hidden;
@@ -4697,7 +4724,7 @@
         .partnership-section {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(180deg, #ffffff 0%, #f4fff1 48%, #eef4ff 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #f4fff1 48%, #f2f1f8 100%);
         }
 
         .partnership-section::before {
@@ -4960,7 +4987,7 @@
                 linear-gradient(180deg,
                     rgba(255,255,255,1) 0%,
                     rgba(249,255,247,.96) 52%,
-                    rgba(244,248,255,1) 100%);
+                    rgba(245,244,250,1) 100%);
         }
 
 
@@ -4992,7 +5019,7 @@
         .podcast-section {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(145deg, #f4f8ff 0%, #fff8c6 100%);
+            background: linear-gradient(145deg, #f4f3fa 0%, #fff8c6 100%);
         }
 
         .podcast-card {
@@ -5006,6 +5033,10 @@
             background: #fff;
             border: 1px solid rgba(49,39,131,.08);
             box-shadow: var(--sombra-forte);
+        }
+
+        .podcast-card + .podcast-card {
+            margin-top: 24px;
         }
 
         /* Player com acabamento inspirado no Spotify */
@@ -5228,6 +5259,133 @@
                 gap: 28px;
                 padding: 28px;
             }
+
+            .podcast-card + .podcast-card {
+                margin-top: 16px;
+            }
+        }
+
+
+        /* =====================================================
+           JOGO EDUCATIVO DO LAR
+        ====================================================== */
+        .lar-game-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fff8c6 0%, #fff 55%, #f4f3fa 100%);
+        }
+
+        .lar-game-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+            align-items: center;
+            gap: 38px;
+            padding: clamp(26px, 4vw, 45px);
+            border: 1px solid rgba(49,39,131,.08);
+            border-radius: 30px;
+            background: #fff;
+            box-shadow: var(--sombra-forte);
+        }
+
+        .lar-game-content > span {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--amarelo);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .lar-game-content h3 {
+            margin-bottom: 17px;
+            color: var(--azul);
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(27px, 3vw, 38px);
+            line-height: 1.1;
+        }
+
+        .lar-game-content p {
+            margin-bottom: 15px;
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .lar-game-visual {
+            min-height: 245px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 25px;
+            border-radius: 24px;
+            background: var(--cinza-claro);
+            color: var(--azul);
+            text-align: center;
+        }
+
+        .lar-game-baskets {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .lar-game-basket {
+            width: 82px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            border: 4px solid var(--azul);
+            border-top: 8px solid var(--azul);
+            border-radius: 8px 8px 18px 18px;
+            background: var(--creme);
+            color: var(--azul);
+            font-size: 29px;
+        }
+
+        .lar-game-basket:nth-child(2) {
+            transform: translateY(-12px);
+            background: #e5f7df;
+            border-color: #559b4b;
+            color: #559b4b;
+        }
+
+        .lar-game-visual strong {
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+        }
+
+        .lar-game-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 16px 26px;
+            border-radius: 50px;
+            background: var(--amarelo);
+            color: var(--azul);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            box-shadow: 0 12px 28px rgba(255,175,26,.25);
+            transition: var(--transicao);
+        }
+
+        .lar-game-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(255,175,26,.38);
+        }
+
+        @media(max-width: 800px) {
+            .lar-game-card {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
         }
 
         @media(max-width: 500px) {
@@ -5249,440 +5407,8 @@
 
 
         /* =====================================================
-           BOTÃO E TEMA ESCURO
+           AÇÕES DO HEADER
         ====================================================== */
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 10px;
-            flex-shrink: 0;
-        }
-
-        .theme-toggle {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 16px;
-            border: 1px solid rgba(255,255,255,.55);
-            border-radius: 50px;
-            background: rgba(255,255,255,.13);
-            color: white;
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            cursor: pointer;
-            backdrop-filter: blur(12px);
-            transition: var(--transicao);
-            white-space: nowrap;
-        }
-
-        .theme-toggle:hover {
-            background: white;
-            color: var(--azul);
-            transform: translateY(-3px);
-        }
-
-        header.scrolled .theme-toggle {
-            color: var(--azul);
-            border-color: rgba(49,39,131,.18);
-            background: rgba(49,39,131,.06);
-        }
-
-        header.scrolled .theme-toggle:hover {
-            color: var(--azul);
-            background: var(--amarelo);
-            border-color: var(--amarelo);
-        }
-
-        body.dark-mode {
-            --azul: #182044;
-            --azul-escuro: #10162f;
-            --branco: #171821;
-            --preto: #f0f0f4;
-            --cinza: #b9bac7;
-            --cinza-claro: #252735;
-            --creme: #302b24;
-            --borda: rgba(255,255,255,.10);
-            background: #171821;
-            color: #f0f0f4;
-        }
-
-        body.dark-mode header.scrolled {
-            background: rgba(23,24,33,.96);
-            box-shadow: 0 10px 40px rgba(0,0,0,.35);
-        }
-
-        body.dark-mode header.scrolled .logo-text strong,
-        body.dark-mode header.scrolled .logo-text small,
-        body.dark-mode header.scrolled nav a {
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .theme-toggle {
-            color: #fff;
-            border-color: rgba(255,255,255,.25);
-            background: rgba(255,255,255,.10);
-        }
-
-        body.dark-mode header.scrolled .theme-toggle {
-            color: #fff;
-            background: rgba(255,255,255,.10);
-        }
-
-        body.dark-mode .impact-grid,
-        body.dark-mode .product-card,
-        body.dark-mode .about,
-        body.dark-mode .event-card,
-        body.dark-mode .event-modal-content,
-        body.dark-mode .supporters,
-        body.dark-mode .supporter,
-        body.dark-mode .form,
-        body.dark-mode .donation-box,
-        body.dark-mode .about-label {
-            background: #20222e;
-            color: #f0f0f4;
-        }
-
-        body.dark-mode #produtos,
-        body.dark-mode .events,
-        body.dark-mode .donation,
-        body.dark-mode .register {
-            background: linear-gradient(180deg, #171821, #222432);
-        }
-
-        body.dark-mode .section-title h2,
-        body.dark-mode .product-info h3,
-        body.dark-mode .price,
-        body.dark-mode .about-text h2,
-        body.dark-mode .history-title h3,
-        body.dark-mode .timeline-item strong,
-        body.dark-mode .identity-card h4,
-        body.dark-mode .events-group-title h3,
-        body.dark-mode .donation-content h2,
-        body.dark-mode .donation-point,
-        body.dark-mode .supporters-message strong,
-        body.dark-mode .field label {
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .about-label strong {
-            color: var(--amarelo);
-        }
-
-        body.dark-mode .section-title p,
-        body.dark-mode .product-info p,
-        body.dark-mode .about-text p,
-        body.dark-mode .timeline-item p,
-        body.dark-mode .event-info p,
-        body.dark-mode .donation-content p,
-        body.dark-mode .supporters-message,
-        body.dark-mode .about-label span {
-            color: #b9bac7;
-        }
-
-        body.dark-mode .event-more {
-            color: #fff;
-        }
-
-        body.dark-mode .identity-card,
-        body.dark-mode .event-detail {
-            background: #292b39;
-        }
-
-        body.dark-mode .identity-card:hover {
-            background: #303242;
-        }
-
-        body.dark-mode .event-modal-details h2,
-        body.dark-mode .event-detail strong,
-        body.dark-mode .event-theme strong,
-        body.dark-mode .event-theme p {
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .event-theme {
-            background: #383343;
-        }
-
-        body.dark-mode .field input,
-        body.dark-mode .field select,
-        body.dark-mode .field textarea {
-            color: #f0f0f4;
-            background: #292b39;
-            border-color: rgba(255,255,255,.16);
-        }
-
-        body.dark-mode .field input:focus,
-        body.dark-mode .field select:focus,
-        body.dark-mode .field textarea:focus {
-            background: #303242;
-        }
-
-        body.dark-mode .impact-grid {
-            border: 1px solid rgba(255,255,255,.08);
-        }
-
-        body.dark-mode .impact-card {
-            border-color: rgba(255,255,255,.10);
-        }
-
-        body.dark-mode .impact-card strong {
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .impact-card span {
-            color: #b9bac7;
-        }
-
-        body.dark-mode .impact-card:hover {
-            background: #303242;
-        }
-
-        body.dark-mode .supporter {
-            border-color: rgba(255,255,255,.12);
-        }
-
-        body.dark-mode .history {
-            border-color: rgba(255,255,255,.12);
-        }
-
-        body.dark-mode .timeline-item::before {
-            border-color: #20222e;
-        }
-
-        body.dark-mode .event-modal-details > p,
-        body.dark-mode .event-detail span {
-            color: #b9bac7;
-        }
-
-        body.dark-mode .product-image {
-            background: #292b39;
-        }
-
-        body.dark-mode .donation-box {
-            box-shadow: 0 30px 90px rgba(0,0,0,.35);
-        }
-
-        body.dark-mode .supporters::before {
-            opacity: .12;
-        }
-
-        /* Ajustes de contraste para componentes e seções adicionais */
-        body.dark-mode .info-modal-content,
-        body.dark-mode .community-card,
-        body.dark-mode .partnership-card,
-        body.dark-mode .partnership-highlight,
-        body.dark-mode .podcast-card,
-        body.dark-mode .podcast-player {
-            background: #202536;
-            color: #f0f0f4;
-            border-color: rgba(255,255,255,.10);
-        }
-
-        body.dark-mode .info-modal-body > p,
-        body.dark-mode .info-modal-item span,
-        body.dark-mode .partnership-intro p,
-        body.dark-mode .partnership-content p,
-        body.dark-mode .partnership-logo span,
-        body.dark-mode .partnership-highlight span,
-        body.dark-mode .community-heading p,
-        body.dark-mode .community-card p,
-        body.dark-mode .podcast-content p,
-        body.dark-mode .podcast-objective p,
-        body.dark-mode .podcast-time,
-        body.dark-mode .podcast-player-label,
-        body.dark-mode .podcast-audio-status {
-            color: #b9bac7;
-        }
-
-        body.dark-mode .info-modal-item,
-        body.dark-mode .podcast-objective {
-            background: #292e40;
-        }
-
-        body.dark-mode .info-modal-email {
-            background: #302b24;
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .info-modal-header,
-        body.dark-mode .community-purpose,
-        body.dark-mode .help,
-        body.dark-mode .pix-box,
-        body.dark-mode footer {
-            background: linear-gradient(135deg, #111a38, #0c132b);
-        }
-
-        body.dark-mode .community-section {
-            background: linear-gradient(135deg, #302b24, #202536 72%);
-            border-color: rgba(255,255,255,.10);
-        }
-
-        body.dark-mode .partnership-section {
-            background: linear-gradient(180deg, #171821 0%, #17251f 48%, #182044 100%);
-        }
-
-        body.dark-mode .partnership-section::before {
-            background: rgba(39, 91, 57, .22);
-        }
-
-        body.dark-mode .partnership-section::after {
-            background: rgba(24, 32, 68, .28);
-        }
-
-        body.dark-mode .partnership-logo i,
-        body.dark-mode .partnership-logo strong,
-        body.dark-mode .partnership-content h3,
-        body.dark-mode .partnership-highlight i,
-        body.dark-mode .partnership-highlight strong,
-        body.dark-mode .community-heading h3,
-        body.dark-mode .community-card h4,
-        body.dark-mode .community-number,
-        body.dark-mode .podcast-content h3,
-        body.dark-mode .podcast-objective i,
-        body.dark-mode .podcast-objective strong,
-        body.dark-mode .podcast-control-button {
-            color: #d4dcff;
-        }
-
-        body.dark-mode .community-card-icon,
-        body.dark-mode .community-event-tag {
-            background: #302b24;
-            color: #f0d18a;
-        }
-
-        body.dark-mode .community-purpose {
-            background: linear-gradient(135deg, #111a38, #0c132b);
-        }
-
-        body.dark-mode .podcast-progress {
-            background: rgba(212,220,255,.22);
-        }
-
-        body.dark-mode .podcast-control-button:hover {
-            background: rgba(212,220,255,.12);
-        }
-
-        body.dark-mode .podcast-control-button.main {
-            background: #8a5a12;
-            color: #fff4d6;
-        }
-
-        body.dark-mode .podcast-control-button.main:hover {
-            background: #a36c19;
-        }
-
-        body.dark-mode .header-button,
-        body.dark-mode .buy,
-        body.dark-mode .event-income,
-        body.dark-mode .event-instagram,
-        body.dark-mode .event-tiktok {
-            background: #182044;
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .buy:hover,
-        body.dark-mode .event-instagram:hover,
-        body.dark-mode .event-tiktok:hover {
-            background: #10162f;
-            color: #fff;
-        }
-
-        body.dark-mode .theme-toggle:hover,
-        body.dark-mode header.scrolled .theme-toggle:hover {
-            background: #302b24;
-            color: #fff4d6;
-            border-color: #8a5a12;
-        }
-
-        body.dark-mode .event-modal-close,
-        body.dark-mode .info-modal-close {
-            background: #292e40;
-            color: #d4dcff;
-        }
-
-        body.dark-mode .event-modal-close:hover,
-        body.dark-mode .info-modal-close:hover {
-            background: #8a5a12;
-            color: #fff;
-        }
-
-        body.dark-mode .about-image.polaroid::before {
-            background: #202536;
-        }
-
-        body.dark-mode .about-image.polaroid .about-label {
-            background: #202536;
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .hero::before,
-        body.dark-mode .hero::after {
-            filter: brightness(.72);
-        }
-
-        /* Correções de contraste da última seção: podcast */
-        body.dark-mode .podcast-section {
-            background: linear-gradient(145deg, #171b2b 0%, #222432 55%, #302b24 100%);
-        }
-
-        body.dark-mode .podcast-section .section-title h2,
-        body.dark-mode .podcast-content h3 {
-            color: #f0f0f4;
-        }
-
-        body.dark-mode .podcast-section .section-title p,
-        body.dark-mode .podcast-content p,
-        body.dark-mode .podcast-objective p,
-        body.dark-mode .podcast-time,
-        body.dark-mode .podcast-player-label,
-        body.dark-mode .podcast-audio-status {
-            color: #c4c6d2;
-        }
-
-        body.dark-mode .podcast-card {
-            background: #20222e;
-            border-color: rgba(255,255,255,.10);
-            box-shadow: 0 25px 65px rgba(0,0,0,.32);
-        }
-
-        body.dark-mode .podcast-player {
-            background: #151a2b;
-            color: #f0f0f4;
-            border: 1px solid rgba(212,220,255,.12);
-            box-shadow: 0 22px 48px rgba(0,0,0,.38);
-        }
-
-        body.dark-mode .podcast-objective {
-            background: #292e40;
-            border: 1px solid rgba(255,255,255,.06);
-        }
-
-        body.dark-mode .podcast-objective strong,
-        body.dark-mode .podcast-objective i,
-        body.dark-mode .podcast-control-button {
-            color: #d4dcff;
-        }
-
-        body.dark-mode .podcast-progress {
-            background: rgba(212,220,255,.24);
-        }
-
-        body.dark-mode .podcast-control-button:hover {
-            background: rgba(212,220,255,.14);
-        }
-
-        body.dark-mode .podcast-control-button.main {
-            background: #8a5a12;
-            color: #fff4d6;
-        }
-
-        body.dark-mode .podcast-control-button.main:hover {
-            background: #a36c19;
-        }
 
         @media(max-width: 1000px) {
             .header-actions {
@@ -5695,32 +5421,15 @@
                 gap: 7px;
             }
 
-            .theme-toggle {
-                padding: 11px 13px;
-                font-size: 9px;
-            }
-
-            .theme-toggle span {
-                display: none;
-            }
-
             .header-button {
                 display: none;
             }
         }
 
     
-        /* AJUSTES DE CORES — SOBRE NÓS NO MODO CLARO E ESCURO */
+        /* AJUSTES DE CORES — SOBRE NÓS */
         .about-label strong {
             color: var(--amarelo);
-        }
-
-        body.dark-mode .about-label strong {
-            color: var(--amarelo);
-        }
-
-        body.dark-mode .history-title i {
-            color: #f0d18a;
         }
 
 </style>
@@ -5803,17 +5512,6 @@
                 Fale conosco
             </a>
 
-            <button
-                type="button"
-                class="theme-toggle"
-                id="themeToggle"
-                aria-label="Ativar modo escuro"
-                aria-pressed="false"
-                title="Ativar modo escuro"
-            >
-                <i class="fa-solid fa-moon" aria-hidden="true"></i>
-                
-            </button>
         </div>
 
     </div>
@@ -6556,6 +6254,12 @@
             <div class="banner-carousel-slide">
                 <img src="Banner institucional.png" alt="Banner institucional: uma história de amor, cuidado e transformação">
             </div>
+            <div class="banner-carousel-slide">
+                <video controls playsinline preload="metadata" aria-label="Vídeo 1 do Lar">
+                    <source src="vdo lar.mp4" type="video/mp4">
+                    Seu navegador não suporta a reprodução de vídeos.
+                </video>
+            </div>
         </div>
 
         <button class="banner-carousel-arrow banner-carousel-prev" id="bannerCarouselPrev" type="button" aria-label="Banner anterior">
@@ -6569,6 +6273,7 @@
             <button class="banner-carousel-dot active" type="button" aria-label="Mostrar banner 1" aria-current="true"></button>
             <button class="banner-carousel-dot" type="button" aria-label="Mostrar banner 2"></button>
             <button class="banner-carousel-dot" type="button" aria-label="Mostrar banner 3"></button>
+            <button class="banner-carousel-dot" type="button" aria-label="Mostrar vídeo 1"></button>
         </div>
     </div>
 </section>
@@ -7787,112 +7492,6 @@
 
 </section>
 
-
-
-
-
-<!-- =========================================================
-     PARCERIAS
-========================================================== -->
-
-<section
-    class="section partnership-section"
-    id="parcerias"
->
-
-    <div class="container">
-
-        <div
-            class="partnership-intro section-title"
-            data-aos="fade-up"
-        >
-            <span>Parcerias que transformam</span>
-            <h2>Juntos, fazemos a diferença.</h2>
-            <div class="yellow-line"></div>
-            <p>
-                O Lar da Criança acredita que a transformação também nasce
-                quando escolas, estudantes, famílias e instituições se unem
-                em torno de uma causa. Cada parceria amplia a nossa rede de
-                cuidado e aproxima a comunidade das crianças.
-            </p>
-        </div>
-
-        <div
-            class="partnership-card"
-            data-aos="fade-up"
-            data-aos-delay="100"
-        >
-
-            <div
-                class="partnership-logo"
-                data-aos="zoom-in"
-                data-aos-delay="180"
-            >
-                <img
-                    src="sesi senai.png"
-                    alt="Logo SESI SENAI"
-                >
-            </div>
-
-            <div class="partnership-content">
-                <span>Uma parceria especial</span>
-                <h3>Alunos do SESI unidos ao Lar da Criança</h3>
-
-                <p>
-                    A parceria com os alunos da escola SESI mostrou que a
-                    solidariedade pode começar dentro da própria escola e
-                    chegar até quem precisa. A iniciativa aproximou os
-                    estudantes da realidade da instituição e transformou
-                    aprendizado, empatia e participação em uma ação de apoio.
-                </p>
-
-                <p>
-                    Ao longo da parceria, os alunos se mobilizaram para
-                    contribuir com o Lar, levando a força do trabalho coletivo
-                    e demonstrando que pequenas atitudes, quando realizadas
-                    por muitas pessoas, podem gerar um impacto significativo.
-                    A participação dos estudantes também ajudou a fortalecer
-                    valores como responsabilidade social, respeito, cuidado
-                    com o próximo e solidariedade.
-                </p>
-
-                <p>
-                    Mais do que uma ação pontual, essa aproximação representa
-                    uma oportunidade de construir uma cultura de participação
-                    desde a infância e de mostrar aos alunos que eles também
-                    podem ser agentes de transformação na comunidade.
-                </p>
-
-                <div class="partnership-highlights">
-                    <div class="partnership-highlight">
-                        <i class="fa-solid fa-people-group"></i>
-                        <strong>União</strong>
-                        <span>Estudantes trabalhando juntos por uma causa.</span>
-                    </div>
-
-                    <div class="partnership-highlight">
-                        <i class="fa-solid fa-heart"></i>
-                        <strong>Solidariedade</strong>
-                        <span>Empatia transformada em atitudes concretas.</span>
-                    </div>
-
-                    <div class="partnership-highlight">
-                        <i class="fa-solid fa-seedling"></i>
-                        <strong>Impacto</strong>
-                        <span>Uma experiência que inspira novas ações.</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
 <!-- =========================================================
      PODCAST — LAR DA CRIANÇA E SENAI
 ========================================================== -->
@@ -7912,57 +7511,120 @@
             </p>
         </div>
 
-        <div class="podcast-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="podcast-card" data-aos="fade-up" data-aos-delay="50">
 
             <div class="podcast-player" aria-label="Player do episódio do podcast">
-                <img class="podcast-art" src="Capas PodCast.jpg" alt="Capa do episódio 3: Do Projeto à Comunidade">
+                <img class="podcast-art" src="2.png" alt="Capa do episódio 2">
 
                 <div class="podcast-player-controls">
-                    <button type="button" class="podcast-control-button" id="podcastRestartButton" aria-label="Recomeçar episódio" title="Recomeçar">
+                    <button type="button" class="podcast-control-button" id="podcastRestartButton2" aria-label="Recomeçar episódio" title="Recomeçar">
                         <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                     </button>
 
-                    <button type="button" class="podcast-control-button main" id="podcastPlayButton" aria-label="Reproduzir episódio" title="Reproduzir">
+                    <button type="button" class="podcast-control-button main" id="podcastPlayButton2" aria-label="Reproduzir episódio" title="Reproduzir">
                         <i class="fa-solid fa-play" aria-hidden="true"></i>
                     </button>
 
-                    <button type="button" class="podcast-control-button" id="podcastPauseButton" aria-label="Pausar episódio" title="Pausar">
+                    <button type="button" class="podcast-control-button" id="podcastPauseButton2" aria-label="Pausar episódio" title="Pausar">
                         <i class="fa-solid fa-pause" aria-hidden="true"></i>
                     </button>
                 </div>
 
                 <div class="podcast-progress-row">
-                    <span class="podcast-time" id="podcastCurrentTime">0:00</span>
-                    <input class="podcast-progress" id="podcastProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso do episódio; arraste para avançar ou retroceder">
-                    <span class="podcast-time" id="podcastDuration">0:00</span>
+                    <span class="podcast-time" id="podcastCurrentTime2">0:00</span>
+                    <input class="podcast-progress" id="podcastProgress2" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso do episódio; arraste para avançar ou retroceder">
+                    <span class="podcast-time" id="podcastDuration2">0:00</span>
                 </div>
 
-                <p class="podcast-player-label" id="podcastAudioStatus" aria-live="polite">Pronto para reproduzir</p>
+                <p class="podcast-player-label" id="podcastAudio2Status2" aria-live="polite">Pronto para reproduzir</p>
 
-                <audio id="podcastAudio" preload="metadata">
-                    <source src="Ep 3 Do Projeto à Comunidade .mp3" type="audio/mpeg">
+                <audio id="podcastAudio2" preload="metadata">
+                    <source src="Podcast_mixagem.mp3" type="audio/mpeg">
                     Seu navegador não suporta a reprodução de áudio.
                 </audio>
             </div>
 
             <div class="podcast-content">
                 <span>Sobre o episódio</span>
-                <h3>Conheça o trabalho do Lar da Criança Fermino Magnani</h3>
+                <h3>Cuidado e desenvolvimento na infância</h3>
 
                 <p>
-                    O episódio contará um pouco sobre a atuação do Lar da
-                    Criança Fermino Magnani, apresentando como a instituição
-                    oferece cuidado, educação, alimentação e oportunidades
-                    para crianças e adolescentes. A conversa também mostrará
-                    como o acolhimento e o apoio da comunidade podem contribuir
-                    para transformar vidas e construir novas possibilidades.
+                    Neste episódio, vamos conversar sobre a importância do cuidado e do desenvolvimento durante a infância. Conheça como as atividades do Lar contribuem para o aprendizado, a convivência e o bem-estar das crianças atendidas.
                 </p>
 
                 <p>
-                    Ao longo do bate-papo, serão apresentados o papel da
-                    instituição, a importância de suas ações e as diferentes
-                    maneiras pelas quais a população pode participar dessa
-                    iniciativa, fortalecendo os laços entre o Lar e a comunidade.
+                    A conversa também destaca o papel de uma rotina acolhedora, com atenção, educação e oportunidades para crescer. Um convite para conhecer melhor o trabalho realizado e valorizar cada etapa do desenvolvimento infantil.
+                </p>
+
+                <div class="podcast-objectives">
+                    <div class="podcast-objective">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <p>
+                            <strong>Objetivo do episódio:</strong>
+                            mostrar o cuidado, a educação, a alimentação e as
+                            oportunidades oferecidas pelo Lar, destacando que
+                            toda a comunidade pode contribuir para essa transformação.
+                        </p>
+                    </div>
+
+                    <div class="podcast-objective">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <p>
+                            <strong>Propósito da iniciativa:</strong>
+                            divulgar o trabalho realizado pelo Lar da Criança
+                            Fermino Magnani, fortalecer a presença da instituição
+                            na comunidade e incentivar a participação por meio
+                            de doações, voluntariado ou parcerias.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="podcast-card" data-aos="fade-up" data-aos-delay="50">
+
+            <div class="podcast-player" aria-label="Player do episódio do podcast">
+                <img class="podcast-art" src="3.png" alt="Capa do episódio 1">
+
+                <div class="podcast-player-controls">
+                    <button type="button" class="podcast-control-button" id="podcastRestartButton1" aria-label="Recomeçar episódio" title="Recomeçar">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="podcast-control-button main" id="podcastPlayButton1" aria-label="Reproduzir episódio" title="Reproduzir">
+                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="podcast-control-button" id="podcastPauseButton1" aria-label="Pausar episódio" title="Pausar">
+                        <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="podcast-progress-row">
+                    <span class="podcast-time" id="podcastCurrentTime1">0:00</span>
+                    <input class="podcast-progress" id="podcastProgress1" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso do episódio; arraste para avançar ou retroceder">
+                    <span class="podcast-time" id="podcastDuration1">0:00</span>
+                </div>
+
+                <p class="podcast-player-label" id="podcastAudio1Status1" aria-live="polite">Pronto para reproduzir</p>
+
+                <audio id="podcastAudio1" preload="metadata">
+                    <source src="Apresentação Elo Social p2_mixagem.mp3" type="audio/mpeg">
+                    Seu navegador não suporta a reprodução de áudio.
+                </audio>
+            </div>
+
+            <div class="podcast-content">
+                <span>Sobre o episódio</span>
+                <h3>Como a comunidade pode fazer a diferença</h3>
+
+                <p>
+                    Neste episódio, o tema é a força da participação comunitária na continuidade do trabalho do Lar. Vamos apresentar maneiras pelas quais pessoas, famílias e empresas podem se aproximar e apoiar a instituição.
+                </p>
+
+                <p>
+                    Doações, voluntariado e parcerias ajudam a ampliar as oportunidades oferecidas às crianças e adolescentes. Conheça como pequenos gestos de solidariedade podem se transformar em apoio concreto para o Lar.
                 </p>
 
                 <div class="podcast-objectives">
@@ -7995,6 +7657,57 @@
 
 </section>
 
+
+
+<!-- =========================================================
+     JOGO EDUCATIVO DO LAR
+========================================================== -->
+
+<section class="section lar-game-section" id="jogo-do-lar">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">
+            <span>Aprender brincando</span>
+            <h2>Jogo educativo do Lar</h2>
+            <div class="yellow-line"></div>
+            <p>
+                Uma atividade divertida que ajuda as crianças a aprender
+                enquanto brincam e descobrem hábitos importantes para o dia a dia.
+            </p>
+        </div>
+
+        <div class="lar-game-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="lar-game-content">
+                <span>Educação e cuidado</span>
+                <h3>Aprenda a escolher os itens certos!</h3>
+                <p>
+                    O jogo educativo do Lar convida as crianças a colocar os itens
+                    corretos nas cestas correspondentes. Por meio de desafios simples,
+                    elas aprendem a reconhecer objetos relacionados a temas como
+                    higiene e a importância de escolher cada item para a cesta certa.
+                </p>
+                <p>
+                    Uma forma lúdica e interativa de estimular o aprendizado,
+                    desenvolver a atenção e reforçar conhecimentos importantes
+                    para o cuidado pessoal.
+                </p>
+                <!-- Substitua o endereço abaixo pelo link do jogo quando estiver disponível. -->
+                <a class="lar-game-link" href="file:///C:/Users/Aluno/Downloads/Monte-a-Cesta-da-Solidariedade/JOGAR.html">
+                    <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                    Acessar o jogo
+                </a>
+            </div>
+
+            <div class="lar-game-visual" aria-hidden="true">
+                <div class="lar-game-baskets">
+                    <div class="lar-game-basket"><i class="fa-solid fa-soap"></i></div>
+                    <div class="lar-game-basket"><i class="fa-solid fa-tooth"></i></div>
+                    <div class="lar-game-basket"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                </div>
+                <strong>Escolha • Separe • Aprenda</strong>
+            </div>
+        </div>
+    </div>
+</section>
 
 
 <!-- =========================================================
@@ -8140,98 +7853,114 @@
 <script>
 
     /* =====================================================
-       REPRODUÇÃO DO PODCAST
+       REPRODUÇÃO DOS PODCASTS
     ====================================================== */
+    (function () {
+        const podcastPlayers = [
+            { suffix: "2" },
+            { suffix: "1" },
+            { suffix: "" }
+        ];
 
-    const podcastAudio = document.getElementById("podcastAudio");
-    const podcastPlayButton = document.getElementById("podcastPlayButton");
-    const podcastPauseButton = document.getElementById("podcastPauseButton");
-    const podcastRestartButton = document.getElementById("podcastRestartButton");
-    const podcastProgress = document.getElementById("podcastProgress");
-    const podcastCurrentTime = document.getElementById("podcastCurrentTime");
-    const podcastDuration = document.getElementById("podcastDuration");
-    const podcastAudioStatus = document.getElementById("podcastAudioStatus");
-
-    if (
-        podcastAudio && podcastPlayButton && podcastPauseButton &&
-        podcastRestartButton && podcastProgress && podcastCurrentTime &&
-        podcastDuration && podcastAudioStatus
-    ) {
-        const formatPodcastTime = function(seconds) {
-            if (!Number.isFinite(seconds)) return "0:00";
+        function formatPodcastTime(seconds) {
+            if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
             const minutes = Math.floor(seconds / 60);
             const remainingSeconds = Math.floor(seconds % 60);
             return minutes + ":" + String(remainingSeconds).padStart(2, "0");
-        };
+        }
 
-        const updatePodcastProgress = function() {
-            const duration = podcastAudio.duration;
-            const current = podcastAudio.currentTime || 0;
+        podcastPlayers.forEach(function (player) {
+            const suffix = player.suffix;
+            const audio = document.getElementById("podcastAudio" + suffix);
+            const playButton = document.getElementById("podcastPlayButton" + suffix);
+            const pauseButton = document.getElementById("podcastPauseButton" + suffix);
+            const restartButton = document.getElementById("podcastRestartButton" + suffix);
+            const progress = document.getElementById("podcastProgress" + suffix);
+            const currentTime = document.getElementById("podcastCurrentTime" + suffix);
+            const duration = document.getElementById("podcastDuration" + suffix);
+            const status = document.getElementById(
+                suffix === "2" ? "podcastAudio2Status2" :
+                suffix === "1" ? "podcastAudio1Status1" :
+                "podcastAudioStatus"
+            );
 
-            if (Number.isFinite(duration) && duration > 0) {
-                podcastProgress.value = (current / duration) * 100;
-                podcastDuration.textContent = formatPodcastTime(duration);
-            } else {
-                podcastProgress.value = 0;
-                podcastDuration.textContent = "0:00";
+            if (!audio || !playButton || !pauseButton || !restartButton ||
+                !progress || !currentTime || !duration || !status) return;
+
+            function updateProgress() {
+                const audioDuration = audio.duration;
+                const elapsed = audio.currentTime || 0;
+
+                if (Number.isFinite(audioDuration) && audioDuration > 0) {
+                    progress.value = (elapsed / audioDuration) * 100;
+                    duration.textContent = formatPodcastTime(audioDuration);
+                } else {
+                    progress.value = 0;
+                    duration.textContent = "0:00";
+                }
+
+                currentTime.textContent = formatPodcastTime(elapsed);
+                const percentage = Number(progress.value) || 0;
+                progress.style.background =
+                    "linear-gradient(to right, var(--amarelo) 0%, var(--amarelo) " +
+                    percentage + "%, rgba(255,255,255,.28) " + percentage +
+                    "%, rgba(255,255,255,.28) 100%)";
             }
 
-            podcastCurrentTime.textContent = formatPodcastTime(current);
+            async function playPodcast() {
+                document.querySelectorAll(".podcast-player audio").forEach(function (otherAudio) {
+                    if (otherAudio !== audio && !otherAudio.paused) otherAudio.pause();
+                });
 
-            const percentage = Number(podcastProgress.value) || 0;
-            podcastProgress.style.background =
-                "linear-gradient(to right, var(--amarelo) 0%, var(--amarelo) " +
-                percentage + "%, rgba(255,255,255,.28) " + percentage + "%, rgba(255,255,255,.28) 100%)";
-        };
-
-        const playPodcast = async function() {
-            try {
-                await podcastAudio.play();
-                podcastAudioStatus.textContent = "Reproduzindo episódio...";
-            } catch (error) {
-                podcastAudioStatus.textContent = "Não foi possível reproduzir o áudio. Verifique se o arquivo MP3 está na mesma pasta do site.";
+                try {
+                    await audio.play();
+                } catch (error) {
+                    status.textContent =
+                        "Não foi possível reproduzir o áudio. Verifique se o arquivo MP3 está na mesma pasta do site.";
+                }
             }
-        };
 
-        podcastPlayButton.addEventListener("click", playPodcast);
+            playButton.addEventListener("click", playPodcast);
 
-        podcastPauseButton.addEventListener("click", function() {
-            podcastAudio.pause();
-            podcastAudioStatus.textContent = "Áudio pausado.";
+            pauseButton.addEventListener("click", function () {
+                audio.pause();
+                status.textContent = "Áudio pausado.";
+            });
+
+            restartButton.addEventListener("click", function () {
+                audio.currentTime = 0;
+                updateProgress();
+                playPodcast();
+            });
+
+            progress.addEventListener("input", function () {
+                if (Number.isFinite(audio.duration) && audio.duration > 0) {
+                    audio.currentTime = (Number(progress.value) / 100) * audio.duration;
+                    updateProgress();
+                }
+            });
+
+            audio.addEventListener("loadedmetadata", updateProgress);
+            audio.addEventListener("durationchange", updateProgress);
+            audio.addEventListener("timeupdate", updateProgress);
+            audio.addEventListener("play", function () {
+                status.textContent = "Reproduzindo episódio...";
+            });
+            audio.addEventListener("pause", function () {
+                if (!audio.ended) status.textContent = "Áudio pausado.";
+            });
+            audio.addEventListener("ended", function () {
+                status.textContent = "Episódio finalizado. Você pode ouvir novamente.";
+                updateProgress();
+            });
+            audio.addEventListener("error", function () {
+                status.textContent =
+                    "Não foi possível carregar o áudio. Verifique se o arquivo MP3 está na mesma pasta do site.";
+            });
+
+            updateProgress();
         });
-
-        podcastRestartButton.addEventListener("click", function() {
-            podcastAudio.currentTime = 0;
-            updatePodcastProgress();
-            playPodcast();
-        });
-
-        podcastProgress.addEventListener("input", function() {
-            if (Number.isFinite(podcastAudio.duration) && podcastAudio.duration > 0) {
-                podcastAudio.currentTime = (Number(podcastProgress.value) / 100) * podcastAudio.duration;
-                updatePodcastProgress();
-            }
-        });
-
-        podcastAudio.addEventListener("loadedmetadata", updatePodcastProgress);
-        podcastAudio.addEventListener("durationchange", updatePodcastProgress);
-        podcastAudio.addEventListener("timeupdate", updatePodcastProgress);
-
-        podcastAudio.addEventListener("play", function() {
-            podcastAudioStatus.textContent = "Reproduzindo episódio...";
-        });
-
-        podcastAudio.addEventListener("pause", function() {
-            if (!podcastAudio.ended) podcastAudioStatus.textContent = "Áudio pausado.";
-        });
-
-        podcastAudio.addEventListener("ended", function() {
-            podcastAudioStatus.textContent = "Episódio finalizado. Você pode ouvir novamente.";
-            updatePodcastProgress();
-        });
-
-        updatePodcastProgress();
-    }
+    })();
 
 
     /* =====================================================
@@ -8251,6 +7980,13 @@
         const showBanner = function(index) {
             currentBanner = (index + bannerDots.length) % bannerDots.length;
             bannerTrack.style.transform = "translateX(-" + (currentBanner * 100) + "%)";
+
+            bannerTrack.querySelectorAll("video").forEach(function(video) {
+                video.pause();
+                if (video.closest(".banner-carousel-slide") === bannerTrack.children[currentBanner]) {
+                    video.currentTime = 0;
+                }
+            });
 
             bannerDots.forEach(function(dot, dotIndex) {
                 const active = dotIndex === currentBanner;
@@ -8283,6 +8019,19 @@
         bannerDots.forEach(function(dot, index) {
             dot.addEventListener("click", function() {
                 showBanner(index);
+                restartBannerTimer();
+            });
+        });
+
+        bannerTrack.querySelectorAll("video").forEach(function(video) {
+            video.addEventListener("play", function() {
+                window.clearInterval(bannerTimer);
+            });
+            video.addEventListener("pause", function() {
+                restartBannerTimer();
+            });
+            video.addEventListener("ended", function() {
+                showBanner(currentBanner + 1);
                 restartBannerTimer();
             });
         });
@@ -8965,57 +8714,6 @@ Mensagem: ${mensagem}`;
 
 
 
-    /* =====================================================
-       ALTERNÂNCIA ENTRE MODO CLARO E ESCURO
-    ====================================================== */
-
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = themeToggle ? themeToggle.querySelector("i") : null;
-    const themeLabel = themeToggle ? themeToggle.querySelector("span") : null;
-
-    function applyTheme(isDark) {
-        document.body.classList.toggle("dark-mode", isDark);
-
-        if (themeToggle) {
-            themeToggle.setAttribute("aria-pressed", String(isDark));
-            themeToggle.setAttribute(
-                "aria-label",
-                isDark ? "Ativar modo claro" : "Ativar modo escuro"
-            );
-            themeToggle.title = isDark ? "Ativar modo claro" : "Ativar modo escuro";
-        }
-
-        if (themeIcon) {
-            themeIcon.classList.toggle("fa-moon", !isDark);
-            themeIcon.classList.toggle("fa-sun", isDark);
-        }
-
-        if (themeLabel) {
-            themeLabel.textContent = isDark ? "Modo claro" : "Modo escuro";
-        }
-    }
-
-    let savedTheme = null;
-    try {
-        savedTheme = localStorage.getItem("larTemaEscuro");
-    } catch (error) {
-        savedTheme = null;
-    }
-
-    applyTheme(savedTheme === "true");
-
-    if (themeToggle) {
-        themeToggle.addEventListener("click", function() {
-            const isDark = !document.body.classList.contains("dark-mode");
-            applyTheme(isDark);
-
-            try {
-                localStorage.setItem("larTemaEscuro", String(isDark));
-            } catch (error) {
-                // O tema continua funcionando mesmo se o navegador bloquear armazenamento.
-            }
-        });
-    }
 
 </script>
 
@@ -9098,6 +8796,45 @@ Mensagem: ${mensagem}`;
 })();
 </script>
 
+
+
+<div id="scrollProgressBar" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   BARRA AZUL PROGRESSIVA DA ROLAGEM
+========================================================== */
+(function () {
+    const progressBar = document.getElementById("scrollProgressBar");
+    if (!progressBar) return;
+
+    let ticking = false;
+
+    function updateScrollProgress() {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const progress = scrollableHeight > 0
+            ? Math.min(Math.max(scrollTop / scrollableHeight, 0), 1)
+            : 0;
+
+        progressBar.style.height = (progress * 100) + "vh";
+        ticking = false;
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateScrollProgress);
+        }
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("load", requestUpdate);
+    updateScrollProgress();
+})();
+</script>
+
 </body>
 
-</html>
+</html> 
